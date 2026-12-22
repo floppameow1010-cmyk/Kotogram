@@ -427,3 +427,11 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# --- Kotogram / Node (Render): зависимости, данные и загрузки не в git ---
+node_modules/
+data/
+uploads/
+release/
+.env
+*.log
