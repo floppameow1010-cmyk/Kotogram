@@ -1,0 +1,20 @@
+# Render Blueprint — бесплатный деплой Kotogram в 1 клик.
+# Использование: Render → New → Blueprint → выбрать репозиторий Kotogram (ветка main) → Apply.
+# План free = $0/мес. База данных (data/) и загрузки (uploads/) на бесплатном тарифе
+# НЕ сохраняются между редеплоями — это демо-хостинг, см. DEPLOY.md.
+services:
+  - type: web
+    name: kotogram
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KOTOGRAM_PUBLIC
+        value: "1"
+      - key: KOTOGRAM_ADMIN_KEY
+        generateValue: true

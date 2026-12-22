@@ -1,0 +1,128 @@
+{
+  "name": "kotogram",
+  "version": "1.0.4",
+  "description": "Kotogram — desktop messenger",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "start:web": "node server.js",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --publish never",
+    "dist:mac": "electron-builder --mac dmg --publish never",
+    "publish:win": "electron-builder --win --publish always",
+    "publish:linux": "electron-builder --linux --publish always",
+    "publish:mac": "electron-builder --mac --publish always",
+    "draft:win": "electron-builder --win --publish onTagOrDraft",
+    "release:patch": "npm version patch -m \"Kotogram %s\" && npm run publish:win",
+    "release:minor": "npm version minor -m \"Kotogram %s\" && npm run publish:win",
+    "release:major": "npm version major -m \"Kotogram %s\" && npm run publish:win"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Kotogram",
+  "license": "MIT",
+  "dependencies": {
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "electron-updater": "^6.8.9",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "app.kotogram.desktop",
+    "productName": "Kotogram",
+    "copyright": "Copyright (c) 2026 Kotogram",
+    "files": [
+      "**/*",
+      "assets/**/*",
+      "!release/**",
+      "!data/**",
+      "!uploads/**",
+      "!**/*.log",
+      "!**/*.map",
+      "!.git/**",
+      "!.vscode/**",
+      "!.github/**"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Kotogram-Setup-${version}.${ext}",
+      "publisherName": "Kotogram"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kotogram",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.social-networking",
+      "artifactName": "Kotogram-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Network",
+      "maintainer": "Kotogram",
+      "artifactName": "Kotogram-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "floppameow1010-cmyk",
+        "repo": "Kotogram",
+        "releaseType": "release"
+      }
+    ],
+    "generateUpdatesFilesForAllChannels": true
+  }
+}
